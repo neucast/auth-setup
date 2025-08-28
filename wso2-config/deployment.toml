@@ -1,0 +1,132 @@
+[server]
+hostname = "localhost"
+node_ip = "127.0.0.1"
+
+[super_admin]
+username = "admin"
+password = "admin"
+create_admin_account = true
+
+[user_store]
+type = "database_unique_id"
+
+[database.identity_db]
+type = "mysql"
+hostname = "mysql"
+name = "wso2carbon"
+username = "wso2carbon"
+password = "wso2carbon"
+port = "3306"
+
+[database.shared_db]
+type = "mysql"
+hostname = "mysql"
+name = "wso2carbon"
+username = "wso2carbon"
+password = "wso2carbon"
+port = "3306"
+
+[keystore.primary]
+file_name = "wso2carbon.jks"
+type = "JKS"
+password = "wso2carbon"
+alias = "wso2carbon"
+key_password = "wso2carbon"
+
+[keystore.internal]
+file_name = "wso2carbon.jks"
+type = "JKS"
+password = "wso2carbon"
+alias = "wso2carbon"
+key_password = "wso2carbon"
+
+[truststore]
+file_name = "client-truststore.jks"
+type = "JKS"
+password = "wso2carbon"
+
+# CORS configuration for React app
+[cors]
+allow_generic_http_requests = true
+allow_any_origin = false
+allowed_origins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000"
+]
+allow_subdomains = false
+supported_methods = [
+    "GET",
+    "POST",
+    "HEAD",
+    "OPTIONS",
+    "PUT",
+    "DELETE",
+    "PATCH"
+]
+support_any_header = true
+supported_headers = []
+exposed_headers = []
+supports_credentials = true
+max_age = 3600
+tag_requests = false
+
+# OAuth2 Configuration
+[oauth.token_generation]
+access_token_type = "default"
+access_token_default_validity_period = "3600"
+refresh_token_validity_period = "84600"
+
+[oauth.grant_type.authorization_code]
+enable = true
+
+[oauth.grant_type.refresh_token]
+enable = true
+
+[oauth.grant_type.implicit]
+enable = true
+
+# OIDC Configuration
+[oauth.oidc]
+enable = true
+id_token_default_validity_period = "3600"
+user_info_jwt_signature_algorithm = "RS256"
+id_token_signature_algorithm = "RS256"
+
+[oauth.oidc.extensions]
+request_object_signature_validation = "false"
+request_object_encryption_validation = "false"
+
+# Session management
+[session_data]
+persistence.enable = true
+persistence.temporary = false
+persistence.persistence_pool_size = 0
+persistence.session_data_persist_only_session_id = true
+
+[event_handler]
+name = "org.wso2.carbon.identity.mgt.workflow.user.UserRegistrationPendingApprovalEventHandler"
+enable = true
+
+[authentication.authenticator.basic]
+enable = true
+
+[authentication.authenticator.oauth]
+enable = true
+
+[authentication.authenticator.saml2_sso]
+enable = true
+
+[authentication.authenticator.openid_connect]
+enable = true
+
+# Enable username recovery
+[identity_mgt.username_recovery]
+enable = true
+notify_recovery_start = true
+notify_recovery_complete = true
+
+# Enable password recovery
+[identity_mgt.password_recovery]
+enable = true
+notify_recovery_start = true
+notify_recovery_complete = true

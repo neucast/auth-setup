@@ -1,0 +1,34 @@
+
+version: '3.8'
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: wso2is-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: wso2isdb
+      MYSQL_USER: wso2carbon
+      MYSQL_PASSWORD: wso2carbon
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: unless-stopped
+
+  wso2is:
+    image: wso2/wso2is:latest
+    container_name: wso2is
+    ports:
+      - "9443:9443"
+      - "9763:9763"
+    depends_on:
+      - mysql
+    environment:
+      - DB_TYPE=mysql
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_NAME=wso2isdb
+      - DB_USER=wso2carbon
+      - DB_PASSWORD=wso2carbon
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
